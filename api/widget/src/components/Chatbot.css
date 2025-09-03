@@ -1,0 +1,485 @@
+:root {
+  --cb-bg: #ffffff;
+  --cb-surface: #ffffff;
+  --cb-border: #e5e7eb;
+  --cb-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  --cb-shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.18);
+  --cb-text: #0b1320;
+  --cb-muted: #6b7280;
+  --cb-blue: #2563eb; /* primary blue like screenshot */
+  --cb-accent: #2563eb;
+  --cb-radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.cb-launcher {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #0b1320;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--cb-shadow-lg);
+  z-index: 9999;
+  cursor: pointer;
+  border: none;
+}
+
+.cb-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  height: 640px;
+  max-height: 85vh;
+  background: transparent; 
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--cb-shadow-lg);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Top bar */
+/* top bar layout */
+.cb-topbar{
+  position: sticky; top: 0; z-index: 3;
+  height: 56px; display:flex; align-items:center; gap:8px; padding:0 12px;
+
+  /* glass */
+  background: rgba(255, 255, 255, 1);
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+  border-bottom: 1px solid rgba(255,255,255,0.35);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04) inset;
+  isolation: isolate; /* helps some browsers compose the blur */
+}
+
+/* soft “mist” behind the pill so the bar doesn’t look like a hard strip */
+.cb-topbar::before{
+  content:""; position:absolute; left:50%; transform:translateX(-50%);
+  top:-8px; width:72%; height:64px; pointer-events:none; z-index:1;
+  background: radial-gradient(ellipse at center,
+              rgba(255,255,255,0.85) 0%,
+              rgba(255,255,255,0.55) 40%,
+              rgba(255,255,255,0) 75%);
+  filter: blur(10px);
+}
+.brand-pill{ z-index:2; }
+
+
+
+.icon-btn{ border:none; background:transparent; font-size:20px; color:#111827; padding:8px; cursor:pointer; }
+.icon-btn.right{ margin-left:auto; }
+
+/* centered brand pill like the reference */
+.brand-pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index:2;
+
+  /* Glass effect */
+  background: rgba(255, 255, 255, 0.25); /* semi-transparent white */
+  backdrop-filter: blur(8px);            /* frosted blur */
+  -webkit-backdrop-filter: blur(8px);    /* Safari support */
+
+  border: 1px solid rgba(255, 255, 255, 0.4); /* soft white border */
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+
+
+/* blue icon with green online dot */
+.brand-logo{
+  position: relative;
+  width: 34px; height: 34px;
+  border-radius: 12px;
+  background: #eef2ff;          /* soft container behind the circle */
+  display:grid; place-items:center;
+}
+.brand-svg{ width:22px; height:22px; }
+.brand-blue{ fill: #2563eb; }
+.brand-bubble{ fill: #ffffff; }
+
+.status-dot{
+  position:absolute; right: -1px; top: -1px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #22c55e;          /* green */
+  box-shadow: 0 0 0 2px #fff;   /* white ring */
+}
+
+.brand-name{ font-weight: 700; color:#111827; }
+
+
+/* left rail bubble */
+/* .cb-left-rail {
+  position: absolute;
+  left: 10px;
+  top: 96px;
+} */
+.rail-bubble {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--cb-border);
+  box-shadow: var(--cb-shadow);
+}
+
+/* Messages */
+.cb-body{
+  padding:16px 10px 12px 10px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent 24px), #f8fafc;
+  flex:1;
+  overflow-y:auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+
+/* WebKit (Chrome/Edge/Safari) */
+.cb-body::-webkit-scrollbar{ width: 8px; }
+.cb-body::-webkit-scrollbar-track{ background: transparent; }
+.cb-body::-webkit-scrollbar-thumb{
+  background: #cbd5e1;      /* slate-300 */
+  border-radius: 999px;
+}
+.cb-body:hover::-webkit-scrollbar-thumb{ background:#94a3b8; } /* slate-400 */
+
+.bubble {
+  background: #fff;
+  color: #111827;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  padding: 7px 11px;
+  margin: 12px 0;
+  max-width: 80%;
+  line-height: 1.35;
+  box-shadow: var(--cb-shadow);
+  font-size: 12px;
+}
+.bubble.user {
+  margin-left: auto;
+  border-color: #d1d5db;
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Quick reply chips */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-top: 1px solid var(--cb-border);
+  font-size: 12px;
+}
+.chip {
+  background: #f8fafc;
+  border: 2px solid #dbeafe;
+  color: #1f2937;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+  transition: 0.15s;
+}
+.chip:hover {
+  border-color: var(--cb-blue);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+/* Composer */
+/* panel above launcher just in case */
+.cb-panel { z-index: 10000; }
+
+/* composer */
+.composer{
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 16px 16px 12px;
+  background:#fff;
+  border-top:1px solid var(--cb-border);
+}
+
+.composer input{
+  width: 100%;
+  height: 48px;
+  border:2px solid #dbeafe;
+  border-radius:16px;
+  outline:none;
+  padding-left: 10px;   /* space for emoji */
+  padding-right: 30px;  /* space for send */
+  font-size:12px;
+  margin: 0 auto;       /* keeps it visually centered */
+}
+
+.emoji-btn{
+  position: absolute;
+  left: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.input-box{
+  flex:1; max-width:100%;
+  position: relative;
+  /* background-color: #2563eb; */
+}
+
+input{
+  background: transparent;
+  color: #fff;
+}
+
+.send-btn{
+  position: absolute;
+  right: 15px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--cb-blue);
+  display: grid;
+  place-items: center;
+}
+
+.send-btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+.powered {
+  text-align: center;
+  font-size: 12px;
+  color: #6b7280;
+  padding: 4px 0 12px;
+  background-color: #ffffff;
+}
+.brand-mini {
+  display: inline-grid;
+  place-items: center;
+  margin: 0 6px;
+}
+.powered-name {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .cb-panel {
+    width: calc(100vw - 16px);
+    right: 8px;
+    left: 8px;
+    height: 80vh;
+  }
+  .chips {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* position switchers */
+.cb-panel.bottom-left { left: 20px; right: auto; }
+.cb-launcher.bottom-left { left: 20px; right: auto; }
+
+/* brand img inside pill */
+.brand-img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; }
+
+/* typing indicator */
+.bubble.typing{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: #111827;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  padding: 7px 11px;
+  margin: 12px 0;
+  box-shadow: var(--cb-shadow);
+  max-width: 60px;
+}
+.bubble.typing span{
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #94a3b8;
+  display: inline-block;
+  animation: cb-blink 1.2s infinite;
+}
+.bubble.typing span:nth-child(2){ animation-delay: .2s; }
+.bubble.typing span:nth-child(3){ animation-delay: .4s; }
+
+@keyframes cb-blink{
+  0%, 80%, 100% { opacity: .25; }
+  40% { opacity: 1; }
+}
+
+
+/* —— Message row layout —— */
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+/* User messages align right; assistant align left by default */
+.msg-row.user {
+  justify-content: flex-end;
+}
+.msg-row.user .bubble {
+  margin-left: auto;
+}
+
+/* Avatar for assistant */
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--cb-border);
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  box-shadow: var(--cb-shadow);
+}
+.avatar img {
+  width: 18px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Reuse your bubble base, but ensure markdown looks good inside */
+.bubble {
+  background: #fff;
+  color: #111827;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  padding: 10px 12px;
+  max-width: 80%;
+  line-height: 1.45;
+  box-shadow: var(--cb-shadow);
+  font-size: 13px;
+  word-break: break-word;
+}
+.bubble.user {
+  background: var(--cb-blue);
+  color: #fff;
+  border-color: #d1d5db;
+}
+
+/* Markdown defaults inside bubbles */
+.bubble :where(p, ul, ol, pre, blockquote, table){ margin: 6px 0; }
+.bubble p:first-child{ margin-top: 0; }
+.bubble p:last-child{ margin-bottom: 0; }
+
+.bubble strong { font-weight: 700; }
+.bubble em { font-style: italic; }
+.bubble code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #f3f4f6;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.bubble pre {
+  background: #0b1320;
+  color: #e5e7eb;
+  padding: 10px;
+  border-radius: 10px;
+  overflow: auto;
+}
+.bubble pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.bubble ul { padding-left: 18px; list-style: disc; }
+.bubble ol { padding-left: 18px; list-style: decimal; }
+.bubble h3, .bubble h4, .bubble h5 {
+  font-weight: 700;
+  margin: 6px 0 4px;
+}
+.bubble a {
+  color: var(--cb-blue);
+  text-decoration: underline;
+}
+.md-table-wrap { overflow: auto; }
+.bubble table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+.bubble table th, .bubble table td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* Typing indicator (works with avatar row) */
+.bubble.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  color: #111827;
+  border: 1px solid var(--cb-border);
+  border-radius: 16px;
+  padding: 8px 11px;
+  margin: 0; /* row manages spacing */
+  box-shadow: var(--cb-shadow);
+  max-width: 60px;
+}
+.bubble.typing span{
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #94a3b8;
+  display: inline-block;
+  animation: cb-blink 1.2s infinite;
+}
+.bubble.typing span:nth-child(2){ animation-delay: .2s; }
+.bubble.typing span:nth-child(3){ animation-delay: .4s; }
+
+@keyframes cb-blink{
+  0%, 80%, 100% { opacity: .25; }
+  40% { opacity: 1; }
+}
+
+
+/* —— Remove section dividers —— */
+.cb-panel{ border: none !important; }               /* panel outline */
+.cb-topbar{ border-bottom: none !important; box-shadow: none; }  /* header line */
+.chips{ border-top: none !important; }              /* line above quick replies */
+.composer{ border-top: none !important; }           /* line above input */
+.powered{ border-top: none !important; }            /* just in case */
+
+/* —— Make backgrounds seamless so no “edge” appears —— */
+.cb-body,
+.chips,
+.composer,
+.powered { background: #fff !important; }
+
+/* If you used a subtle gradient on the chat body, remove it */
+.cb-body{
+  background-image: none !important;                /* kills the mist/gradient */
+}
+
